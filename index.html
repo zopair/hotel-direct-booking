@@ -382,7 +382,7 @@ var T={
  "hotel.map":"Open in maps","hotel.wa":"Reception WhatsApp","hotel.from":"from",
  "book.title":"Book direct","book.dates":"Dates","book.in":"Check-in","book.out":"Check-out","book.adults":"Adults","book.children":"Children",
  "book.room":"Room","book.board":"Board","book.notes":"Special requests","book.guest":"Your details","book.name":"Name","book.phone":"Phone","book.email":"Email",
- "book.summary":"Booking summary","book.nightsN":"nights","book.roomTotal":"Room","book.boardTotal":"Board","book.total":"Total",
+ "book.summary":"Booking summary","book.nightsN":"Nights","book.roomTotal":"Room","book.boardTotal":"Board","book.total":"Total",
  "book.send":"Send request on WhatsApp","book.copy":"Copy request text","book.back":"Back","book.required":"Add a name, dates and a room.",
  "book.badDates":"Check-out must be after check-in.","book.sent":"Reception WhatsApp opened with your request. Send it so they can confirm.","book.copied":"Request text copied.",
  "book.pickRoom":"Choose a room","book.noBoards":"No meals","book.thanks":"Your request is ready","book.thanksSub":"Check the text and send it to reception on WhatsApp. Confirmation and payment happen with reception.",
@@ -657,7 +657,7 @@ function renderDesk(){
    +'<div style="width:100%"><label class="field"><span>'+t("desk.method")+'</span><select class="inp" data-method="'+q.id+'">'
    +['gateway','bank','cash'].map(function(k){return '<option value="'+k+'"'+((q.methodK||"gateway")===k?" selected":"")+'>'+t("pm."+k)+'</option>';}).join("")+'</select></label></div>';
   if(q.status==="paid")h+='<button class="btn gold sm" type="button" data-act="issue" data-id="'+q.id+'">'+t("desk.issue")+'</button>';
-  h+='<button class="btn sm" type="button" data-act="del" data-id="'+q.id+'">✕</button></div>';
+  h+='<button class="btn sm" type="button" data-act="del" data-id="'+q.id+'">'+t("desk.del")+'</button></div>';
   if(q.status==="approved")h+='<p class="hint">'+t("desk.payNote")+'</p>';
   if(q.status==="paid"||q.status==="vouchered")h+=voucherHtml(q);
   if(q.status==="vouchered")h+=confBlock(q);
@@ -676,7 +676,7 @@ function confBlock(q){var txt=confText(q);
  var ph=String(q.guest.phone||"").replace(/[^0-9]/g,"");
  var h='<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">'
   +'<b style="font-size:12.5px">'+t("desk.conf")+'</b><span class="badge ok">'+esc(q.no)+'</span></div>'
-  +'<textarea class="copybox" readonly id="conf-'+q.id+'">'+esc(txt)+'</textarea>'
+  +'<textarea class="copybox" readonly id="conf-'+q.id+'" style="min-height:200px">'+esc(txt)+'</textarea>'
   +'<div class="row-actions" style="margin-top:8px">'
   +'<button class="btn sm" type="button" data-act="copyconf" data-id="'+q.id+'">'+t("desk.copy")+'</button>'
   +(ph?'<a class="btn sm wa" href="'+esc(waLink(ph,txt))+'" target="_blank" rel="noopener">'+t("desk.wa")+'</a>':'')
