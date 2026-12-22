@@ -386,7 +386,7 @@ var T={
  "book.summary":"Booking summary","book.nightsN":"Nights","book.roomTotal":"Room","book.boardTotal":"Board","book.total":"Total",
  "book.send":"Send request on WhatsApp","book.sendMail":"Send request by email","book.waShort":"WhatsApp","book.emailShort":"Email","book.copy":"Copy request text","book.back":"Back","book.required":"Add a name, dates and a room.",
  "book.badDates":"Check-out must be after check-in.","book.sent":"Reception WhatsApp opened with your request. Send it so they can confirm.","book.copied":"Request text copied.",
- "book.pickRoom":"Choose a room","book.noBoards":"No meals","book.thanks":"Your request is ready","book.thanksSub":"Check the text and send it to reception on WhatsApp. Confirmation and payment happen with reception.",
+ "book.pickRoom":"Choose a room","book.noBoards":"No meals","book.thanks":"Your request is ready","book.thanksSub":"Check the text and send it to reception by WhatsApp or email. Confirmation and payment happen with reception.",
  "share.title":"Share link","share.sub":"This link opens your hotel page filled in, on any device, with no sign-up.",
  "share.copy":"Copy link","share.open":"Open","share.close":"Close","share.copied":"Link copied.","share.nodata":"Fill the hotel data first.",
  "share.photosOut":"Photos are not inside the link because it would be too long. The link carries all the data; photos stay on this device.",
@@ -630,7 +630,7 @@ function sendReq(ch){if(need()!==true)return;var q=pushReq();var txt=reqText();
  try{if(open)window.open(open,"_blank","noopener");}catch(e){}
  var pane=$("#bookPane");
  pane.innerHTML='<div class="card" style="margin-top:12px"><div class="empty" style="padding:18px 6px"><div class="ico">✓</div><h3>'+t("book.thanks")+'</h3>'
-  +'<p>'+t("book.thanksSub")+'</p></div><textarea class="copybox" id="sentTxt" readonly>'+esc(txt)+'</textarea>'
+  +'<p>'+t("book.thanksSub")+'</p></div><textarea class="copybox" id="sentTxt" readonly style="min-height:260px">'+esc(txt)+'</textarea>'
   +'<div class="row-actions" style="margin-top:10px">'
   +(wa?'<a class="btn wa" href="'+esc(wa)+'" target="_blank" rel="noopener">'+t("book.waShort")+'</a>':'')
   +(ml?'<a class="btn" href="'+esc(ml)+'">'+t("book.emailShort")+'</a>':'')
