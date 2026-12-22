@@ -216,7 +216,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px}
         <label class="field"><span>Reception WhatsApp</span>
           <input class="inp" id="s_wa" placeholder="+201000000000" dir="ltr" inputmode="tel"></label>
       </div>
-      <p class="hint" style="margin-top:-4px">Automatic sending through the hotel's own WhatsApp Business API is connected during full installation. This page opens WhatsApp with the request ready to send.</p>
+      <p class="hint" style="margin-top:-4px">Automatic sending through the hotel's own WhatsApp Business API is connected during full installation. This page opens WhatsApp with the request ready to send. The WhatsApp Business API cost is added according to the client's request.</p>
       <div class="grid g2">
         <label class="field"><span>Hotel email (optional)</span>
           <input class="inp" id="s_email" placeholder="reservations@hotel.com" dir="ltr" inputmode="email"></label>
@@ -384,7 +384,7 @@ var T={
  "book.title":"Book direct","book.dates":"Dates","book.in":"Check-in","book.out":"Check-out","book.adults":"Adults","book.children":"Children",
  "book.room":"Room","book.board":"Board","book.notes":"Special requests","book.guest":"Your details","book.name":"Name","book.phone":"Phone","book.email":"Email",
  "book.summary":"Booking summary","book.nightsN":"Nights","book.roomTotal":"Room","book.boardTotal":"Board","book.total":"Total",
- "book.send":"Send request on WhatsApp","book.copy":"Copy request text","book.back":"Back","book.required":"Add a name, dates and a room.",
+ "book.send":"Send request on WhatsApp","book.sendMail":"Send request by email","book.waShort":"WhatsApp","book.emailShort":"Email","book.copy":"Copy request text","book.back":"Back","book.required":"Add a name, dates and a room.",
  "book.badDates":"Check-out must be after check-in.","book.sent":"Reception WhatsApp opened with your request. Send it so they can confirm.","book.copied":"Request text copied.",
  "book.pickRoom":"Choose a room","book.noBoards":"No meals","book.thanks":"Your request is ready","book.thanksSub":"Check the text and send it to reception on WhatsApp. Confirmation and payment happen with reception.",
  "share.title":"Share link","share.sub":"This link opens your hotel page filled in, on any device, with no sign-up.",
@@ -506,6 +506,7 @@ function roomName(r){if(!r)return "";return (r.name||r.nameEn||"").trim();}
 function ready(){return !!hName();}
 function boardList(){var a=[];["bb","hb","fb"].forEach(function(k){if(P.boards[k].on)a.push({k:k,label:t("bd."+k),price:num(P.boards[k].price)});});return a;}
 function photoList(){return P.photos.map(function(p){return p.src||p.url;}).filter(Boolean);}
+function mailLink(to,subject,body){return "mailto:"+String(to||"")+"?subject="+encodeURIComponent(subject||"")+"&body="+encodeURIComponent(body||"");}
 function waLink(phone,text){var d=String(phone||"").replace(/[^0-9]/g,"");return "https://wa.me/"+d+"?text="+encodeURIComponent(text||"");}
 function renderHotel(){
  var box=$("#hotelPage"),pane=$("#bookPane");
@@ -562,6 +563,7 @@ function renderBook(){
   +'<label class="field"><span>'+t("book.email")+'</span><input class="inp" id="bkEmail" dir="ltr" inputmode="email" value="'+esc(B.email)+'"></label></div>'
   +'</div><div class="sum" id="bkSum" style="margin-top:12px">'+sumHtml(c)+'</div>'
   +'<div class="row-actions" style="margin-top:12px"><button class="btn primary" type="button" id="bkSend">'+t("book.send")+'</button>'
+  +(P.email?'<button class="btn" type="button" id="bkSendMail">'+t("book.sendMail")+'</button>':'')
   +'<button class="btn" type="button" id="bkCopy">'+t("book.copy")+'</button></div>'
   +'<p class="hint" id="bkErr" style="color:#a8561c;display:none"></p></div>';
  $("#bookPane").innerHTML=h;
@@ -607,7 +609,8 @@ function bindBook(){
   if(e.target.closest("#startBook")){if(!B.room){var r0=P.rooms.filter(function(r){return r.name||r.nameEn;})[0];if(r0)B.room=r0.id;}B.open=true;renderBook();$("#bookPane").scrollIntoView({behavior:"smooth",block:"start"});return;}
   if(e.target.closest("#closeBook")){B.open=false;$("#bookPane").style.display="none";$("#bookPane").innerHTML="";return;}
   if(e.target.closest("#bkCopy")){var ok=need();if(ok!==true){return;}copyText(reqText());toast(t("book.copied"));return;}
-  if(e.target.closest("#bkSend")){sendReq();return;}
+  if(e.target.closest("#bkSend")){sendReq("wa");return;}
+  if(e.target.closest("#bkSendMail")){sendReq("email");return;}
  });
 }
 function need(){var err=$("#bkErr"),c=calcBook();
@@ -621,14 +624,16 @@ function pushReq(){var c=calcBook();
  room:c.r?roomName(c.r):"",board:c.bd?c.bd.label:t("book.noBoards"),
  in:B.in,out:B.out,nights:c.n,adults:num(B.adults),children:num(B.children),notes:B.notes,total:c.total,status:"new",no:"",method:""};
  R.unshift(q);saveNow();return q;}
-function sendReq(){if(need()!==true)return;var q=pushReq();var txt=reqText();
- var url=P.wa?waLink(P.wa,txt):"";
- try{if(url)window.open(url,"_blank","noopener");}catch(e){}
+function sendReq(ch){if(need()!==true)return;var q=pushReq();var txt=reqText();
+ var wa=P.wa?waLink(P.wa,txt):"",ml=P.email?mailLink(P.email,"Direct booking request - "+hName(),txt):"";
+ var open=ch==="email"?ml:wa;
+ try{if(open)window.open(open,"_blank","noopener");}catch(e){}
  var pane=$("#bookPane");
  pane.innerHTML='<div class="card" style="margin-top:12px"><div class="empty" style="padding:18px 6px"><div class="ico">✓</div><h3>'+t("book.thanks")+'</h3>'
   +'<p>'+t("book.thanksSub")+'</p></div><textarea class="copybox" id="sentTxt" readonly>'+esc(txt)+'</textarea>'
   +'<div class="row-actions" style="margin-top:10px">'
-  +(url?'<a class="btn wa" href="'+esc(url)+'" target="_blank" rel="noopener">'+t("book.send")+'</a>':'')
+  +(wa?'<a class="btn wa" href="'+esc(wa)+'" target="_blank" rel="noopener">'+t("book.waShort")+'</a>':'')
+  +(ml?'<a class="btn" href="'+esc(ml)+'">'+t("book.emailShort")+'</a>':'')
   +'<button class="btn" type="button" id="sentCopy">'+t("book.copy")+'</button>'
   +'<button class="btn" type="button" id="closeBook">'+t("book.back")+'</button></div></div>';
  B.open=true;B.room="";B.board="";B.notes="";B.name="";B.phone="";B.email="";B.in="";B.out="";B.adults=2;B.children=0;
