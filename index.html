@@ -206,8 +206,12 @@ input[type=range]{width:100%;accent-color:var(--brand);height:30px}
       <div class="grid g2">
         <label class="field"><span>Currency</span>
           <select class="inp" id="s_currency">
-            <option value="AED">AED</option><option value="SAR">SAR</option>
-            <option value="EGP">EGP</option><option value="USD">USD</option>
+            <option value="EGP">EGP - Egyptian pound</option>
+            <option value="USD">USD - US dollar</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="GBP">GBP - Pound sterling</option>
+            <option value="SAR">SAR - Saudi riyal</option>
+            <option value="AED">AED - UAE dirham</option>
           </select></label>
         <label class="field"><span>Reception WhatsApp</span>
           <input class="inp" id="s_wa" placeholder="+201000000000" dir="ltr" inputmode="tel"></label>
@@ -411,14 +415,14 @@ function setPath(o,p,v){var ks=p.split(".");var c=o;for(var i=0;i<ks.length-1;i+
 function toast(m){var el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(toast._h);toast._h=setTimeout(function(){el.classList.remove("on");},2600);}
 /* ---------------- state ---------------- */
 function blankRoom(){return {id:uid(),name:"",nameEn:"",max:"",price:""};}
-function blank(){return {v:1,lang:"en",name:{ar:"",en:""},city:"",country:"",currency:"AED",mapUrl:"",wa:"",email:"",gateway:"",
+function blank(){return {v:1,lang:"en",name:{ar:"",en:""},city:"",country:"",currency:"EGP",mapUrl:"",wa:"",email:"",gateway:"",
  rooms:[blankRoom()],boards:{bb:{on:false,price:""},hb:{on:false,price:""},fb:{on:false,price:""}},
  photos:[],rules:{checkin:"",checkout:"",cancel:"",children:"",allow:"",deny:"",breakfast:"",fees:""}};}
 var P=blank(), R=[], B={room:"",board:"",in:"",out:"",adults:2,children:0,notes:"",name:"",phone:"",email:""}, curView="setup";
 function mergeProfile(o){var b=blank();if(!o||typeof o!=="object")return b;
  b.lang="en";b.name={ar:(o.name&&o.name.ar)||"",en:(o.name&&o.name.en)||""};
  ["city","country","currency","mapUrl","wa","email","gateway"].forEach(function(k){if(typeof o[k]==="string")b[k]=o[k];});
- if(["AED","SAR","EGP","USD"].indexOf(b.currency)<0)b.currency="AED";
+ if(["EGP","USD","EUR","GBP","SAR","AED"].indexOf(b.currency)<0)b.currency="EGP";
  if(Array.isArray(o.rooms)&&o.rooms.length)b.rooms=o.rooms.map(function(r){return {id:r.id||uid(),name:r.name||"",nameEn:r.nameEn||"",max:r.max==null?"":String(r.max),price:r.price==null?"":String(r.price)};});
  if(o.boards){["bb","hb","fb"].forEach(function(k){if(o.boards[k])b.boards[k]={on:!!o.boards[k].on,price:o.boards[k].price==null?"":String(o.boards[k].price)};});}
  if(Array.isArray(o.photos))b.photos=o.photos.map(function(p){return {id:p.id||uid(),url:p.url||"",src:p.src||""};});
