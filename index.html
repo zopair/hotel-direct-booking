@@ -676,7 +676,7 @@ function confBlock(q){var txt=confText(q);
  var ph=String(q.guest.phone||"").replace(/[^0-9]/g,"");
  var h='<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">'
   +'<b style="font-size:12.5px">'+t("desk.conf")+'</b><span class="badge ok">'+esc(q.no)+'</span></div>'
-  +'<textarea class="copybox" readonly id="conf-'+q.id+'" style="min-height:200px">'+esc(txt)+'</textarea>'
+  +'<textarea class="copybox" readonly id="conf-'+q.id+'" style="min-height:240px">'+esc(txt)+'</textarea>'
   +'<div class="row-actions" style="margin-top:8px">'
   +'<button class="btn sm" type="button" data-act="copyconf" data-id="'+q.id+'">'+t("desk.copy")+'</button>'
   +(ph?'<a class="btn sm wa" href="'+esc(waLink(ph,txt))+'" target="_blank" rel="noopener">'+t("desk.wa")+'</a>':'')
